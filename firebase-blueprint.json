@@ -1,0 +1,435 @@
+{
+  "entities": {
+    "BootstrapConfig": {
+      "title": "BootstrapConfig",
+      "description": "One-time lock recording the first Super Admin creation",
+      "type": "object",
+      "properties": {
+        "initialized": { "type": "boolean" },
+        "superAdminUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["initialized", "superAdminUid", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Institute branding, bilingual copy, theme accent, and contact details managed by Super Admin",
+      "type": "object",
+      "properties": {
+        "instituteNameEn": { "type": "string", "maxLength": 160 },
+        "instituteNameUr": { "type": "string", "maxLength": 160 },
+        "taglineEn": { "type": "string", "maxLength": 240 },
+        "taglineUr": { "type": "string", "maxLength": 240 },
+        "welcomeTitleEn": { "type": "string", "maxLength": 200 },
+        "welcomeTitleUr": { "type": "string", "maxLength": 200 },
+        "welcomeBodyEn": { "type": "string", "maxLength": 2000 },
+        "welcomeBodyUr": { "type": "string", "maxLength": 2000 },
+        "aboutEn": { "type": "string", "maxLength": 3000 },
+        "aboutUr": { "type": "string", "maxLength": 3000 },
+        "admissionNoticeEn": { "type": "string", "maxLength": 1000 },
+        "admissionNoticeUr": { "type": "string", "maxLength": 1000 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "addressEn": { "type": "string", "maxLength": 300 },
+        "addressUr": { "type": "string", "maxLength": 300 },
+        "mapLat": { "type": "number" },
+        "mapLng": { "type": "number" },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "accentColor": { "type": "string", "maxLength": 32 },
+        "logoUrl": { "type": "string", "maxLength": 120000 },
+        "heroImageUrl": { "type": "string", "maxLength": 120000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["instituteNameEn", "instituteNameUr", "phone", "email", "addressEn"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account, role, status, and granular permissions",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["pending", "super_admin", "admin", "teacher", "student"] },
+        "status": { "type": "string", "enum": ["pending", "active", "inactive", "rejected"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "specialization": { "type": "string", "maxLength": 160 },
+        "permissions": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "status"]
+    },
+    "RoleInvite": {
+      "title": "RoleInvite",
+      "description": "Pre-provisioned role assignment created by Super Admin or Admin for email matching on sign-in",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "fullName": { "type": "string", "maxLength": 140 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "teacher", "student"] },
+        "permissions": { "type": "object" },
+        "linkedStudentId": { "type": "string", "maxLength": 128 },
+        "specialization": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "used": { "type": "boolean" },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "fullName", "role", "used", "createdByUid"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Vocational and technical training course offered by the institute",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32 },
+        "category": { "type": "string", "maxLength": 80 },
+        "titleEn": { "type": "string", "maxLength": 160 },
+        "titleUr": { "type": "string", "maxLength": 160 },
+        "descriptionEn": { "type": "string", "maxLength": 2000 },
+        "descriptionUr": { "type": "string", "maxLength": 2000 },
+        "durationEn": { "type": "string", "maxLength": 80 },
+        "durationUr": { "type": "string", "maxLength": 80 },
+        "eligibilityEn": { "type": "string", "maxLength": 240 },
+        "eligibilityUr": { "type": "string", "maxLength": 240 },
+        "feeAmount": { "type": "number" },
+        "admissionOpen": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 120000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "titleEn", "titleUr", "durationEn", "feeAmount", "admissionOpen"]
+    },
+    "InstituteClass": {
+      "title": "InstituteClass",
+      "description": "Scheduled class batch for a course with assigned teacher",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "nameEn": { "type": "string", "maxLength": 140 },
+        "nameUr": { "type": "string", "maxLength": 140 },
+        "batchCode": { "type": "string", "maxLength": 40 },
+        "scheduleEn": { "type": "string", "maxLength": 140 },
+        "scheduleUr": { "type": "string", "maxLength": 140 },
+        "teacherUid": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 140 },
+        "maxCapacity": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "upcoming", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "nameEn", "batchCode", "status"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Enrolled student academic and personal record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "applicationNumber": { "type": "string", "maxLength": 40 },
+        "fullName": { "type": "string", "maxLength": 140 },
+        "fatherName": { "type": "string", "maxLength": 140 },
+        "dob": { "type": "string", "maxLength": 32 },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "cnic": { "type": "string", "maxLength": 40 },
+        "education": { "type": "string", "maxLength": 120 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 140 },
+        "status": { "type": "string", "enum": ["active", "inactive", "graduated"] },
+        "photoUrl": { "type": "string", "maxLength": 120000 },
+        "enrolledAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationNumber", "fullName", "fatherName", "phone", "courseId", "status"]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Online admission application submitted by prospective students",
+      "type": "object",
+      "properties": {
+        "applicationNumber": { "type": "string", "maxLength": 40 },
+        "fullName": { "type": "string", "maxLength": 140 },
+        "fatherName": { "type": "string", "maxLength": 140 },
+        "dob": { "type": "string", "maxLength": 32 },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "cnic": { "type": "string", "maxLength": 40 },
+        "education": { "type": "string", "maxLength": 120 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "photoUrl": { "type": "string", "maxLength": 120000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "assignedClassId": { "type": "string", "maxLength": 128 },
+        "reviewNote": { "type": "string", "maxLength": 500 },
+        "reviewedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationNumber", "fullName", "fatherName", "dob", "gender", "phone", "address", "education", "courseId", "status"]
+    },
+    "AdmissionStatusLookup": {
+      "title": "AdmissionStatusLookup",
+      "description": "Non-PII public status lookup keyed by unique application number",
+      "type": "object",
+      "properties": {
+        "applicationNumber": { "type": "string", "maxLength": 40 },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "assignedClassName": { "type": "string", "maxLength": 140 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationNumber", "courseTitle", "status"]
+    },
+    "ExamTest": {
+      "title": "ExamTest",
+      "description": "Online examination created by a teacher for an assigned class",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "maxLength": 180 },
+        "titleUr": { "type": "string", "maxLength": 180 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "teacherUid": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 140 },
+        "durationMinutes": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["draft", "published", "closed"] },
+        "resultsPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "courseId", "classId", "teacherUid", "durationMinutes", "totalMarks", "status", "resultsPublished"]
+    },
+    "ExamQuestion": {
+      "title": "ExamQuestion",
+      "description": "Question belonging to an exam test (MCQ or written)",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "type": { "type": "string", "enum": ["mcq", "written"] },
+        "promptEn": { "type": "string", "maxLength": 1500 },
+        "promptUr": { "type": "string", "maxLength": 1500 },
+        "options": { "type": "array" },
+        "correctOptionIndex": { "type": "number" },
+        "marks": { "type": "number" }
+      },
+      "required": ["order", "type", "promptEn", "marks"]
+    },
+    "ExamSubmission": {
+      "title": "ExamSubmission",
+      "description": "Student exam submission containing answers and teacher grading",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string", "maxLength": 128 },
+        "testTitle": { "type": "string", "maxLength": 180 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 140 },
+        "answers": { "type": "array" },
+        "mcqMarks": { "type": "number" },
+        "writtenMarks": { "type": "number" },
+        "totalObtainedMarks": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "status": { "type": "string", "enum": ["submitted", "graded"] },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "gradedAt": { "type": "string", "format": "date-time" },
+        "gradedByUid": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["testId", "courseId", "classId", "studentUid", "studentName", "answers", "totalMarks", "status"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Official exam result record isolated from students until published",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string", "maxLength": 128 },
+        "testTitle": { "type": "string", "maxLength": 180 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 140 },
+        "mcqMarks": { "type": "number" },
+        "writtenMarks": { "type": "number" },
+        "totalObtainedMarks": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 16 },
+        "published": { "type": "boolean" },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "classId", "studentUid", "totalObtainedMarks", "totalMarks", "published"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance entry per class",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "maxLength": 20 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 140 },
+        "status": { "type": "string", "enum": ["present", "absent", "leave"] },
+        "markedByUid": { "type": "string", "maxLength": 128 },
+        "markedByName": { "type": "string", "maxLength": 140 },
+        "remarks": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "courseId", "classId", "studentId", "status", "markedByUid"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Bilingual institute notice with audience targeting and expiry date",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "titleUr": { "type": "string", "maxLength": 200 },
+        "bodyEn": { "type": "string", "maxLength": 2000 },
+        "bodyUr": { "type": "string", "maxLength": 2000 },
+        "audience": { "type": "string", "enum": ["all", "students", "teachers"] },
+        "important": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 140 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "titleUr", "bodyEn", "bodyUr", "audience", "active", "authorUid"]
+    },
+    "SuccessStory": {
+      "title": "SuccessStory",
+      "description": "Graduate testimonial and career outcome",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "maxLength": 140 },
+        "courseTitleEn": { "type": "string", "maxLength": 160 },
+        "courseTitleUr": { "type": "string", "maxLength": 160 },
+        "batchYear": { "type": "string", "maxLength": 20 },
+        "outcomeEn": { "type": "string", "maxLength": 240 },
+        "outcomeUr": { "type": "string", "maxLength": 240 },
+        "quoteEn": { "type": "string", "maxLength": 800 },
+        "quoteUr": { "type": "string", "maxLength": 800 },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["studentName", "courseTitleEn", "outcomeEn", "quoteEn"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Inquiry submitted through the public Contact page",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "subject", "message", "status"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action log",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorRole", "action", "targetType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/config/bootstrap": {
+      "schema": { "$ref": "#/entities/BootstrapConfig" },
+      "description": "Single document locking First Super Admin setup"
+    },
+    "/config/siteSettings": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global institute website configuration"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and RBAC role assignments"
+    },
+    "/roleInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/RoleInvite" },
+      "description": "Pre-provisioned user role invitations"
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Institute courses catalog"
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/InstituteClass" },
+      "description": "Course classes and batches"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Enrolled student records"
+    },
+    "/admissions/{admissionId}": {
+      "schema": { "$ref": "#/entities/AdmissionApplication" },
+      "description": "Online admission applications"
+    },
+    "/admissionStatus/{applicationNumber}": {
+      "schema": { "$ref": "#/entities/AdmissionStatusLookup" },
+      "description": "Public non-PII application status tracker"
+    },
+    "/tests/{testId}": {
+      "schema": { "$ref": "#/entities/ExamTest" },
+      "description": "Online examination metadata"
+    },
+    "/tests/{testId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/ExamQuestion" },
+      "description": "Questions inside a test"
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/ExamSubmission" },
+      "description": "Student exam submissions"
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Published/unpublished exam results"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily class attendance records"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Institute announcements"
+    },
+    "/successStories/{storyId}": {
+      "schema": { "$ref": "#/entities/SuccessStory" },
+      "description": "Graduate success stories"
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact page inquiries"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable administrative audit trail"
+    }
+  }
+}

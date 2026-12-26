@@ -1,0 +1,6 @@
+{
+  "name": "MS Lassani Vocational Training Technical & General Institute, Marot",
+  "description": "Official website, online admission system, examination portal, and academic management suite for MS Lassani Vocational Training Technical & General Institute, Marot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
